@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aditya Kumar · ML systems & applied security</title>
-<meta name="description" content="Aditya Kumar: CSE at VIT Vellore (CGPA 9.06). ML systems and applied security: VoiceGuard, a published patent application, and a cryptosystem presented at ICACM 2026.">
+<meta name="description" content="Aditya Kumar: CSE at VIT Vellore (CGPA 9.06). ML systems and applied security: VoiceGuard, a published Indian patent, and a cryptosystem paper accepted in Miskolc Mathematical Notes.">
 <meta name="theme-color" content="#07090b">
 <link rel="canonical" href="https://aditya23bkt0091.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -268,6 +268,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 #cv[data-show=ai] [data-v~=ai],#cv[data-show=sec] [data-v~=sec]{display:revert}
 .cvpdf[hidden]{display:none}
 
+/* highlights */
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:26px}
+.win{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;text-decoration:none;border:1px solid color-mix(in srgb,var(--hi) 55%,transparent);background:color-mix(in srgb,var(--hi) 10%,var(--bg2));transition:transform .2s}
+.win:hover{transform:translateY(-2px)}
+.win i{width:10px;height:10px;border-radius:50%;background:var(--hi);flex:none;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--hi) 70%,transparent)}80%,100%{box-shadow:0 0 0 12px transparent}}
+.win b{display:block;font:700 16px Unbounded,sans-serif;margin-bottom:2px}
+.win span{font:13px "Space Mono",monospace;color:var(--mute)}
+.cvp.hl{border:1px solid color-mix(in srgb,var(--hi) 50%,transparent);background:color-mix(in srgb,var(--hi) 8%,transparent);border-radius:12px;padding:12px 14px}
+
 /* boot */
 #boot{position:fixed;inset:0;z-index:100;background:#030405;color:#b8ff3c;font:15px/1.8 "Space Mono",ui-monospace,monospace;display:flex;flex-direction:column;justify-content:center;padding:max(7vw,20px);transition:opacity .55s,visibility .55s}
 #boot.gone{opacity:0;visibility:hidden;pointer-events:none}
@@ -369,11 +379,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
         </div>
       </div>
     </div>
+    <div class="wins">
+      <a class="win" href="#research"><i></i><span><b>Journal paper accepted</b><span>Miskolc Mathematical Notes · Nov 2026</span></span></a>
+      <a class="win" href="#research"><i></i><span><b>Indian patent published</b><span>IN202641141837 A1 · 4 Dec 2026</span></span></a>
+    </div>
     <div class="stats">
       <div class="stat"><b>9.06</b><small>CGPA · CSE, VIT Vellore</small></div>
       <div class="stat"><b>~900/s</b><small>calls audited on 2 cores</small></div>
       <div class="stat"><b>148</b><small>automated tests, VoiceGuard</small></div>
-      <div class="stat"><b>1 + 1</b><small>paper presented, patent application published</small></div>
+      <div class="stat"><b>1 + 1</b><small>journal paper accepted, patent published</small></div>
     </div>
 
     <section class="machine panel" id="machine" aria-labelledby="mh">
@@ -405,7 +419,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
   <div class="wrap about">
     <div>
       <h2>Two lenses, one engineer.</h2>
-      <p>I'm a Computer Science undergrad at <em>VIT Vellore</em> who works where <em>machine learning</em> meets <em>security</em>. I co-wrote an encryption algorithm that was presented at ICACM 2026, built an IoT freshness predictor that became a published patent application, and recently built VoiceGuard on my own: a compliance auditor that checks every call an AI voice agent makes.</p>
+      <p>I'm a Computer Science undergrad at <em>VIT Vellore</em> who works where <em>machine learning</em> meets <em>security</em>. I co-wrote an encryption algorithm that was presented at ICACM 2026 and accepted in the journal <em>Miskolc Mathematical Notes</em>, co-invented an IoT freshness predictor whose Indian patent was published in December 2026, and recently built VoiceGuard on my own: a compliance auditor that checks every call an AI voice agent makes.</p>
       <p>Flip the <b>AI / SEC</b> switch at the top and the whole site re-orders itself around that side of my work.</p>
     </div>
     <div class="badgewrap">
@@ -429,21 +443,21 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 <section class="band" id="research">
   <div class="wrap">
     <h2>Research that shipped.</h2>
-    <p class="lede">A paper and a patent application, both with code behind them.</p>
+    <p class="lede">A journal paper and a published patent, both with code behind them.</p>
     <div class="research">
       <article class="rcard panel">
-        <div class="kind">Research paper · 2026</div>
+        <div class="kind">Journal paper · accepted Nov 2026</div>
         <h3>Novel Secured Cryptosystem using PRNG with Laplace Transform</h3>
-        <p>A multi-layer symmetric cipher: ChaCha20 as a secure PRNG, a linear congruential generator, a Fisher–Yates shuffle and a Laplace transform, with keys generated automatically from a seed. Presented at ICACM 2026, SSN College of Engineering; now under journal review.</p>
+        <p>A multi-layer symmetric cipher: ChaCha20 as a secure PRNG, a linear congruential generator, a Fisher–Yates shuffle and a Laplace transform, with keys generated automatically from a seed. Presented at ICACM 2026 (SSN College of Engineering, Jan 2026) and accepted for publication in <b>Miskolc Mathematical Notes</b> (Miskolc University Press, Hungary) in November 2026.</p>
         <div class="row" style="align-items:end;gap:18px"><span class="big">~85%</span><span style="color:var(--mute);max-width:22ch">of the theoretical Shannon entropy</span></div>
         <div class="atk"><span>Known-plaintext</span><span>Differential</span><span>Chosen-plaintext</span></div>
         <div class="row" style="margin-top:16px"><a class="btn mini" href="#machine" id="tryIt">Try it in the cipher machine ↑</a></div>
       </article>
       <article class="rcard panel">
-        <div class="kind">Patent application · published</div>
+        <div class="kind">Indian patent application · published 4 Dec 2026</div>
         <h3>PPSC Smart Cart / ColdGrid</h3>
-        <p>An ESP32 food-freshness predictor that estimates shelf life in real time with an adaptive Arrhenius model. The Indian patent application was filed at IPO Chennai and has been published; the work was presented at ICCIDE 2026 in December.</p>
-        <div class="row" style="align-items:end;gap:18px"><span class="big">IPO</span><span style="color:var(--mute);max-width:22ch">Chennai, application published</span></div>
+        <p>An ESP32 food-freshness predictor that estimates shelf life in real time with an adaptive Arrhenius model. Published as <b>IN202641141837 A1</b>, "Portable apparatus and method for estimating produce freshness using thermal-memory modulated activation energy". Filed 26 Nov 2026, published 4 Dec 2026 (Patent Journal 49/2026). Applicant: VIT. Inventors: A. Sivaranjani, Shubhangam Singh, Aditya Kumar and Ashwini Kumar Singh. Also presented at ICCIDE 2026.</p>
+        <div class="row" style="align-items:end;gap:18px"><span class="big">A1</span><span style="color:var(--mute);max-width:22ch">published 4 Dec 2026, Patent Journal 49/2026</span></div>
         <div class="atk"><span>ESP32</span><span>Adaptive Arrhenius</span><span>Cold chain</span></div>
         <div class="row" style="margin-top:16px"><a class="btn mini" href="https://github.com/Aditya23bkt0091/Cold-Grid" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
@@ -498,10 +512,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
       <div class="step"><span class="when">School</span><span class="node"></span><div><b>Class X, St. Michael High School, Patna</b><p>CBSE, 94.83%. Olympiad medals in NSO and IMO, NTSE Stage 1 (state rank 87).</p></div></div>
       <div class="step"><span class="when">School</span><span class="node"></span><div><b>Class XII, S. Sitaram Senior Secondary School, Sonepur</b><p>BSEB, 83.3%. Top 30 in FIITJEE's IIT Genius Exam.</p></div></div>
       <div class="step"><span class="when">Aug 2023</span><span class="node"></span><div><b>B.Tech CSE at VIT Vellore</b><p>Started the degree; CGPA 9.06 so far.</p></div></div>
-      <div class="step"><span class="when">Jan 2026</span><span class="node"></span><div><b>Presented the cryptosystem at ICACM 2026</b><p>SSN College of Engineering. The paper is now under journal review.</p></div></div>
+      <div class="step"><span class="when">Jan 2026</span><span class="node"></span><div><b>Presented the cryptosystem at ICACM 2026</b><p>SSN College of Engineering.</p></div></div>
       <div class="step"><span class="when">Feb 2026</span><span class="node"></span><div><b>AI internship and training, MINDENIOUS</b><p>Alongside it: the Boston Housing, library and resume-screening projects.</p></div></div>
       <div class="step"><span class="when">Jul 2026</span><span class="node"></span><div><b>Generative AI certification, IBM</b><p>Plus the Cyber Security Assessment: 58.75 out of 60, rank 15.</p></div></div>
-      <div class="step"><span class="when">Dec 2026</span><span class="node"></span><div><b>VoiceGuard and ICCIDE 2026</b><p>Built VoiceGuard for the Yubi Challenge; presented ColdGrid at ICCIDE 2026, its patent application now published.</p></div></div>
+      <div class="step"><span class="when">Nov 2026</span><span class="node"></span><div><b>Paper accepted in Miskolc Mathematical Notes</b><p>The cryptosystem paper is accepted for journal publication. The ColdGrid patent application is filed on 26 Nov.</p></div></div>
+      <div class="step"><span class="when">Dec 2026</span><span class="node"></span><div><b>VoiceGuard and ICCIDE 2026</b><p>Built VoiceGuard for the Yubi Challenge; presented ColdGrid at ICCIDE 2026; patent IN202641141837 A1 published on 4 Dec.</p></div></div>
       <div class="step"><span class="when">Jul 2027</span><span class="node"></span><div><b>Graduation</b><p>Due to finish the B.Tech.</p></div></div>
     </div>
   </div>
@@ -547,8 +562,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
   <p class="cvhead">Patna, Bihar · +91 70613 50891 · adityakumar555553@gmail.com · github.com/Aditya23bkt0091</p>
 
   <h4>Professional summary</h4>
-  <p data-v="ai">Computer Science undergraduate at VIT Vellore (CGPA 9.06) building machine learning systems and full-stack applications, and co-author of a cryptography research paper, presented at ICACM 2026 and currently under journal review. Recently built VoiceGuard, an ML-plus-rules compliance auditor for AI voice agents that processes ~900 calls/second and is backed by 148 automated tests. Proficient in C/C++, Java, Python, JavaScript/TypeScript, SQL and Solidity, with experience across machine learning, NLP, full-stack development, blockchain, cloud technologies and REST APIs, and a research-oriented approach to building data-driven solutions.</p>
-  <p data-v="sec">Computer Science undergraduate at VIT Vellore (CGPA 9.06) focused on applied security and cryptography, and co-author of a cryptography research paper, presented at ICACM 2026 and currently under journal review, proposing a scalable and secure encryption algorithm for high-security applications. Recently built VoiceGuard, a safety and compliance auditor for AI voice agents with sensitive-data leak detection, a tamper-evident audit log and adversarial red-team testing. Proficient in C/C++, Java, Python, JavaScript/TypeScript, SQL and Solidity, with experience across blockchain integrity verification, full-stack development, cloud technologies and REST APIs.</p>
+  <p data-v="ai">Computer Science undergraduate at VIT Vellore (CGPA 9.06) building machine learning systems and full-stack applications, and co-author of a cryptography research paper, presented at ICACM 2026 and accepted for publication in Miskolc Mathematical Notes, and co-inventor on a published Indian patent application (IN202641141837 A1). Recently built VoiceGuard, an ML-plus-rules compliance auditor for AI voice agents that processes ~900 calls/second and is backed by 148 automated tests. Proficient in C/C++, Java, Python, JavaScript/TypeScript, SQL and Solidity, with experience across machine learning, NLP, full-stack development, blockchain, cloud technologies and REST APIs, and a research-oriented approach to building data-driven solutions.</p>
+  <p data-v="sec">Computer Science undergraduate at VIT Vellore (CGPA 9.06) focused on applied security and cryptography, and co-author of a cryptography research paper, presented at ICACM 2026 and accepted for publication in Miskolc Mathematical Notes, proposing a scalable and secure encryption algorithm for high-security applications, and co-inventor on a published Indian patent application (IN202641141837 A1). Recently built VoiceGuard, a safety and compliance auditor for AI voice agents with sensitive-data leak detection, a tamper-evident audit log and adversarial red-team testing. Proficient in C/C++, Java, Python, JavaScript/TypeScript, SQL and Solidity, with experience across blockchain integrity verification, full-stack development, cloud technologies and REST APIs.</p>
+
+  <h4>Publications &amp; patents</h4>
+  <div class="cvp hl"><b>Journal paper, accepted for publication</b> · Miskolc Mathematical Notes (Miskolc University Press, Hungary) · Nov 2026<small>"Novel Secured Cryptosystem using PRNG with Laplace Transform" · co-author · presented at ICACM 2026, SSN College of Engineering (Jan 2026)</small></div>
+  <div class="cvp hl"><b>Indian patent application, published</b> · IN202641141837 A1 · published 4 Dec 2026 (Patent Journal 49/2026)<small>"Portable apparatus and method for estimating produce freshness using thermal-memory modulated activation energy" · filed 26 Nov 2026 · applicant: Vellore Institute of Technology · inventors: A. Sivaranjani, Shubhangam Singh, Aditya Kumar, Ashwini Kumar Singh</small></div>
 
   <h4>Education</h4>
   <div class="cvrow"><span><b>B.Tech, Computer Science &amp; Engineering — VIT Vellore</b></span><span>Aug 2023 – Jul 2027 · CGPA 9.06</span></div>
@@ -556,10 +575,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
   <div class="cvrow"><span>Class X — St. Michael High School, Patna (CBSE)</span><span>94.83%</span></div>
 
   <h4>Projects</h4>
-  <div class="cvp"><b>Novel Secured Cryptosystem using PRNG with Laplace Transform</b> (Research Paper)<small>Python · ChaCha20 · Laplace Transform · 2026</small>
-   <ul><li>Co-authored a multi-layered symmetric encryption algorithm integrating ChaCha20 cryptographically secure PRNG, Linear Congruential Generator, Fisher-Yates shuffle and Laplace transform for high-entropy ciphertext with seed-based automated key generation.</li><li>Presented at ICACM 2026 (SSN College of Engineering); paper currently under journal review. Achieved ~85% of theoretical Shannon entropy with resistance to known-plaintext, differential and chosen-plaintext attacks.</li></ul></div>
-  <div class="cvp"><b>PPSC Smart Cart / ColdGrid</b> (Patent Application Published) · <a href="https://github.com/Aditya23bkt0091/Cold-Grid" target="_blank" rel="noopener">GitHub ↗</a><small>ESP32 · IoT · Adaptive Arrhenius Model · Python</small>
-   <ul><li>Built an ESP32-based IoT food freshness predictor using an adaptive Arrhenius model for real-time shelf-life estimation in cold-chain environments, enabling scalable, low-cost deployment for food safety applications.</li><li>Indian patent application for the smart cart food-freshness monitoring system filed at IPO Chennai and published; work presented at the ICCIDE 2026 conference (Dec 2026).</li></ul></div>
+  <div class="cvp"><b>Novel Secured Cryptosystem using PRNG with Laplace Transform</b> (Journal Paper · Accepted)<small>Python · ChaCha20 · Laplace Transform · 2026</small>
+   <ul><li>Co-authored a multi-layered symmetric encryption algorithm integrating ChaCha20 cryptographically secure PRNG, Linear Congruential Generator, Fisher-Yates shuffle and Laplace transform for high-entropy ciphertext with seed-based automated key generation.</li><li>Presented at ICACM 2026 (SSN College of Engineering); accepted for publication in Miskolc Mathematical Notes (Nov 2026). Achieved ~85% of theoretical Shannon entropy with resistance to known-plaintext, differential and chosen-plaintext attacks.</li></ul></div>
+  <div class="cvp"><b>PPSC Smart Cart / ColdGrid</b> (Patent Published · IN202641141837 A1) · <a href="https://github.com/Aditya23bkt0091/Cold-Grid" target="_blank" rel="noopener">GitHub ↗</a><small>ESP32 · IoT · Adaptive Arrhenius Model · Python</small>
+   <ul><li>Built an ESP32-based IoT food freshness predictor using an adaptive Arrhenius model for real-time shelf-life estimation in cold-chain environments, enabling scalable, low-cost deployment for food safety applications.</li><li>Indian patent application IN202641141837 A1 for the food-freshness monitoring system filed at IPO Chennai on 26 Nov 2026 and published on 4 Dec 2026; work presented at the ICCIDE 2026 conference (Dec 2026).</li></ul></div>
   <div class="cvp"><b>BlockVerify</b> · <a href="https://github.com/innovation-space/course-project-submission-razor_hats" target="_blank" rel="noopener">GitHub ↗</a><small>Python · Algorand (TEAL v8) · Merkle Trees · Blockchain</small>
    <ul><li>Developed a blockchain-based ML model integrity verification system that uses Merkle hashing to store and validate model checkpoints on Algorand Testnet.</li><li>Ensured tamper-evident model provenance with on-chain verification, enabling trustless auditing of machine learning artifacts across distributed environments.</li></ul></div>
   <div class="cvp"><b>VoiceGuard – Safety &amp; Compliance Auditor for AI Voice Agents</b> (Yubi Challenge) · <a href="https://github.com/Aditya23bkt0091/yubi-challenge-voiceguard" target="_blank" rel="noopener">GitHub ↗</a><small>Python · scikit-learn · NumPy · Docker · GitHub Actions · pytest · Hypothesis · Dec 2026</small>
@@ -669,12 +688,12 @@ const P=[
     sec:'Catches leaked Aadhaar, card and account numbers, threats, off-hours calls and wrong loan amounts. Calls that can\'t be checked fail closed to a human, a SHA-256 hash-chain log pinpoints any edited line, and a red-team module throws 2,500 adversarial variants (leetspeak, Hinglish) at it.'},
  f:[['99.9%','rule-breaking calls caught'],['96.6%','on the harder stress set'],['~4–7 ms','p95 real-time guard'],['148','automated tests']],
  s:'Python · scikit-learn · NumPy · Docker · GitHub Actions · pytest · Hypothesis',l:[['GitHub',GH+'/yubi-challenge-voiceguard']],demo:'vg'},
-{id:'cs',m:['sec'],y:'2026',k:'Research paper',t:'Novel Secured Cryptosystem',
- d:{ai:'Co-authored a symmetric cipher that chains ChaCha20, an LCG, a Fisher–Yates shuffle and a Laplace transform, with seed-based key generation. Presented at ICACM 2026; under journal review.',sec:'Co-authored a multi-layer symmetric cipher: ChaCha20 as a secure PRNG, then an LCG, a Fisher–Yates shuffle and a Laplace transform for high-entropy ciphertext. Reaches about 85% of theoretical Shannon entropy and resists known-plaintext, differential and chosen-plaintext attacks.'},
+{id:'cs',m:['sec'],y:'2026',k:'Journal paper · accepted',t:'Novel Secured Cryptosystem',
+ d:{ai:'Co-authored a symmetric cipher that chains ChaCha20, an LCG, a Fisher–Yates shuffle and a Laplace transform, with seed-based key generation. Presented at ICACM 2026 and accepted in Miskolc Mathematical Notes (Nov 2026).',sec:'Co-authored a multi-layer symmetric cipher: ChaCha20 as a secure PRNG, then an LCG, a Fisher–Yates shuffle and a Laplace transform for high-entropy ciphertext. Reaches about 85% of theoretical Shannon entropy and resists known-plaintext, differential and chosen-plaintext attacks. Accepted in Miskolc Mathematical Notes (Nov 2026).'},
  f:[['~85%','of max Shannon entropy'],['3','attack classes resisted']],s:'Python · ChaCha20 · Laplace transform',l:[],demo:'cs'},
-{id:'cg',m:['ai'],y:'2026',k:'Patent application published',t:'PPSC Smart Cart / ColdGrid',
- d:{ai:'An ESP32 IoT device that predicts food freshness in cold chains, using an adaptive Arrhenius model to estimate shelf life in real time. Low-cost and built to scale; presented at ICCIDE 2026.',sec:'An ESP32 IoT device that predicts food freshness in cold chains with an adaptive Arrhenius model. Indian patent application filed at IPO Chennai and published.'},
- f:[['ESP32','edge hardware'],['IPO','patent application published']],s:'ESP32 · IoT · Adaptive Arrhenius model · Python',l:[['GitHub',GH+'/Cold-Grid']],demo:'cg'},
+{id:'cg',m:['ai'],y:'2026',k:'Patent published · 4 Dec 2026',t:'PPSC Smart Cart / ColdGrid',
+ d:{ai:'An ESP32 IoT device that predicts food freshness in cold chains, using an adaptive Arrhenius model to estimate shelf life in real time. Low-cost and built to scale; presented at ICCIDE 2026.',sec:'An ESP32 IoT device that predicts food freshness in cold chains with an adaptive Arrhenius model. Indian patent application IN202641141837 A1 filed at IPO Chennai and published on 4 Dec 2026.'},
+ f:[['ESP32','edge hardware'],['A1','patent published 4 Dec 2026']],s:'ESP32 · IoT · Adaptive Arrhenius model · Python',l:[['GitHub',GH+'/Cold-Grid']],demo:'cg'},
 {id:'bv',m:['sec','ai'],y:'2026',k:'Blockchain · ML integrity',t:'BlockVerify',
  d:{ai:'Stores and verifies ML model checkpoints on the Algorand Testnet with Merkle hashing, so anyone can audit where a model came from without trusting the person who trained it.',sec:'Tamper-evident model provenance: checkpoints are Merkle-hashed and verified on-chain (Algorand, TEAL v8), giving trustless auditing of ML artifacts across distributed environments.'},
  f:[['TEAL v8','smart contracts'],['Merkle','checkpoint proofs']],s:'Python · Algorand · TEAL v8 · Merkle trees',l:[['GitHub','https://github.com/innovation-space/course-project-submission-razor_hats']],demo:'bv'},
@@ -888,7 +907,7 @@ function drawSpace(t){const dt=Math.min(50,t-(lastT||t));lastT=t;cx.clearRect(0,
   return c.life<c.max&&c.x>-300&&c.x<Wd+300&&c.y<Hd+300});
  sparks=sparks.filter(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.0004*dt;cx.fillStyle=rgba(p.col,Math.max(0,p.life/900).toFixed(3));cx.fillRect(p.x,p.y,2.4,2.4);return p.life>0});
  if(!document.hidden&&!RM)requestAnimationFrame(drawSpace)}
-const FACTS=['VoiceGuard audits about 900 calls a second on 2 cores.','The cryptosystem reaches about 85% of the max Shannon entropy.','148 automated tests keep VoiceGuard honest.','NTSE Stage 1, state rank 87 in Bihar.','58.75 out of 60 on the Cyber Security Assessment.','Best Boston Housing model: R² of 0.915.','VoiceGuard\'s red team throws 2,500 adversarial calls at it.','The ColdGrid patent application is published.'];
+const FACTS=['VoiceGuard audits about 900 calls a second on 2 cores.','The cryptosystem reaches about 85% of the max Shannon entropy.','148 automated tests keep VoiceGuard honest.','NTSE Stage 1, state rank 87 in Bihar.','58.75 out of 60 on the Cyber Security Assessment.','Best Boston Housing model: R² of 0.915.','VoiceGuard\'s red team throws 2,500 adversarial calls at it.','The ColdGrid patent was published on 4 Dec 2026.','The cryptosystem paper was accepted in Miskolc Mathematical Notes.'];
 document.addEventListener('click',e=>{if(e.target.closest('a,button,input,textarea,select,label,.panel,.bh,nav,.term'))return;let best=null,bd=55;comets.forEach(c=>{if(c.type!=='c')return;const d=Math.hypot(c.x-e.clientX,c.y-e.clientY);if(d<bd){bd=d;best=c}});if(!best)return;comets=comets.filter(c=>c!==best);for(let i=0;i<46;i++){const a=Math.random()*6.283,v=.05+Math.random()*.3;sparks.push({x:best.x,y:best.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:600+Math.random()*500,col:[SC.a,SC.b,SC.c][i%3]})}caught++;toast(`☄ Comet #${caught} caught! ${FACTS[(caught-1)%FACTS.length]}`,3400);blip(1200,.2,'triangle');blip(1500,.25,'sine')});
 
 /* ---------- space: black hole ---------- */
