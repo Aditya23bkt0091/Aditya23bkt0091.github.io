@@ -141,7 +141,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;fl
 .rcard .kind{font:700 13px "Space Mono",monospace;color:var(--hi)}
 .rcard h3{font-size:clamp(20px,2.4vw,26px);margin:8px 0 10px}
 .rcard p{color:var(--mute);margin:0 0 14px}
-.big{font:900 clamp(44px,7vw,84px)/1 Unbounded,sans-serif;color:var(--hi)}
+.big{font:900 clamp(40px,5vw,68px)/1 Unbounded,sans-serif;color:var(--hi);white-space:nowrap}
 .atk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .atk span{font:700 13px Manrope,sans-serif;padding:8px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
 .atk span::before{content:"✓ ";color:var(--hi)}
@@ -443,7 +443,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 <section class="band" id="research">
   <div class="wrap">
     <h2>Research that shipped.</h2>
-    <p class="lede">A journal paper and a published patent, both with code behind them.</p>
+    <p class="lede">A journal paper, a conference paper and a published patent.</p>
     <div class="research">
       <article class="rcard panel">
         <div class="kind">Journal paper · accepted Nov 2026</div>
@@ -456,10 +456,18 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
       <article class="rcard panel">
         <div class="kind">Indian patent application · published 4 Dec 2026</div>
         <h3>PPSC Smart Cart / ColdGrid</h3>
-        <p>An ESP32 food-freshness predictor that estimates shelf life in real time with an adaptive Arrhenius model. Published as <b>IN202641141837 A1</b>, "Portable apparatus and method for estimating produce freshness using thermal-memory modulated activation energy". Filed 26 Nov 2026, published 4 Dec 2026 (Patent Journal 49/2026). Applicant: VIT. Inventors: A. Sivaranjani, Shubhangam Singh, Aditya Kumar and Ashwini Kumar Singh. Also presented at ICCIDE 2026.</p>
+        <p>An ESP32 food-freshness predictor that estimates shelf life in real time with an adaptive Arrhenius model. Published as <b>IN202641141837 A1</b>, "Portable apparatus and method for estimating produce freshness using thermal-memory modulated activation energy". Filed 26 Nov 2026, published 4 Dec 2026 (Patent Journal 49/2026). Applicant: VIT. Inventors: A. Sivaranjani, Shubhangam Singh, Aditya Kumar and Ashwini Kumar Singh. </p>
         <div class="row" style="align-items:end;gap:18px"><span class="big">A1</span><span style="color:var(--mute);max-width:22ch">published 4 Dec 2026, Patent Journal 49/2026</span></div>
         <div class="atk"><span>ESP32</span><span>Adaptive Arrhenius</span><span>Cold chain</span></div>
         <div class="row" style="margin-top:16px"><a class="btn mini" href="https://github.com/Aditya23bkt0091/Cold-Grid" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+    
+      <article class="rcard panel">
+        <div class="kind">Conference paper · presented 28 Nov 2026</div>
+        <h3>Blockchain-Checked Shelf Life for Multi-Party Supply Chains</h3>
+        <p>Presented at the ICCIDE 2026 conference on 28 November 2026.</p>
+        <div class="row" style="align-items:end;gap:18px"><span class="big">28 Nov</span><span style="color:var(--mute);max-width:22ch">2026 · presented at ICCIDE</span></div>
+        <div class="atk"><span>Blockchain</span><span>Shelf life</span><span>Supply chains</span></div>
       </article>
     </div>
   </div>
@@ -515,8 +523,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
       <div class="step"><span class="when">Jan 2026</span><span class="node"></span><div><b>Presented the cryptosystem at ICACM 2026</b><p>SSN College of Engineering.</p></div></div>
       <div class="step"><span class="when">Feb 2026</span><span class="node"></span><div><b>AI internship and training, MINDENIOUS</b><p>Alongside it: the Boston Housing, library and resume-screening projects.</p></div></div>
       <div class="step"><span class="when">Jul 2026</span><span class="node"></span><div><b>Generative AI certification, IBM</b><p>Plus the Cyber Security Assessment: 58.75 out of 60, rank 15.</p></div></div>
-      <div class="step"><span class="when">Nov 2026</span><span class="node"></span><div><b>Paper accepted in Miskolc Mathematical Notes</b><p>The cryptosystem paper is accepted for journal publication. The ColdGrid patent application is filed on 26 Nov.</p></div></div>
-      <div class="step"><span class="when">Dec 2026</span><span class="node"></span><div><b>VoiceGuard and ICCIDE 2026</b><p>Built VoiceGuard for the Yubi Challenge; presented ColdGrid at ICCIDE 2026; patent IN202641141837 A1 published on 4 Dec.</p></div></div>
+      <div class="step"><span class="when">Nov 2026</span><span class="node"></span><div><b>Paper accepted in Miskolc Mathematical Notes</b><p>The cryptosystem paper, "Novel Secured Cryptosystem using PRNG with Laplace Transform", is accepted for journal publication (Miskolc University Press, Hungary).</p></div></div>
+      <div class="step"><span class="when">26 Nov 2026</span><span class="node"></span><div><b>Patent application filed</b><p>Indian patent application 202641141837, "Portable apparatus and method for estimating produce freshness using thermal-memory modulated activation energy". Applicant: VIT. Inventors: A. Sivaranjani, Shubhangam Singh, Aditya Kumar and Ashwini Kumar Singh.</p></div></div>
+      <div class="step"><span class="when">28 Nov 2026</span><span class="node"></span><div><b>Conference paper presented at ICCIDE 2026</b><p>"Blockchain-Checked Shelf Life for Multi-Party Supply Chains".</p></div></div>
+      <div class="step"><span class="when">4 Dec 2026</span><span class="node"></span><div><b>Patent published</b><p>Published as IN202641141837 A1 in Indian Patent Journal No. 49/2026.</p></div></div>
+      <div class="step"><span class="when">Dec 2026</span><span class="node"></span><div><b>VoiceGuard</b><p>Built VoiceGuard solo for the Yubi Challenge: a compliance auditor for AI voice agents.</p></div></div>
       <div class="step"><span class="when">Jul 2027</span><span class="node"></span><div><b>Graduation</b><p>Due to finish the B.Tech.</p></div></div>
     </div>
   </div>
@@ -567,6 +578,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 
   <h4>Publications &amp; patents</h4>
   <div class="cvp hl"><b>Journal paper, accepted for publication</b> · Miskolc Mathematical Notes (Miskolc University Press, Hungary) · Nov 2026<small>"Novel Secured Cryptosystem using PRNG with Laplace Transform" · co-author · presented at ICACM 2026, SSN College of Engineering (Jan 2026)</small></div>
+  <div class="cvp hl"><b>Conference paper, presented</b> · ICCIDE 2026 · 28 Nov 2026<small>"Blockchain-Checked Shelf Life for Multi-Party Supply Chains"</small></div>
   <div class="cvp hl"><b>Indian patent application, published</b> · IN202641141837 A1 · published 4 Dec 2026 (Patent Journal 49/2026)<small>"Portable apparatus and method for estimating produce freshness using thermal-memory modulated activation energy" · filed 26 Nov 2026 · applicant: Vellore Institute of Technology · inventors: A. Sivaranjani, Shubhangam Singh, Aditya Kumar, Ashwini Kumar Singh</small></div>
 
   <h4>Education</h4>
@@ -578,7 +590,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
   <div class="cvp"><b>Novel Secured Cryptosystem using PRNG with Laplace Transform</b> (Journal Paper · Accepted)<small>Python · ChaCha20 · Laplace Transform · 2026</small>
    <ul><li>Co-authored a multi-layered symmetric encryption algorithm integrating ChaCha20 cryptographically secure PRNG, Linear Congruential Generator, Fisher-Yates shuffle and Laplace transform for high-entropy ciphertext with seed-based automated key generation.</li><li>Presented at ICACM 2026 (SSN College of Engineering); accepted for publication in Miskolc Mathematical Notes (Nov 2026). Achieved ~85% of theoretical Shannon entropy with resistance to known-plaintext, differential and chosen-plaintext attacks.</li></ul></div>
   <div class="cvp"><b>PPSC Smart Cart / ColdGrid</b> (Patent Published · IN202641141837 A1) · <a href="https://github.com/Aditya23bkt0091/Cold-Grid" target="_blank" rel="noopener">GitHub ↗</a><small>ESP32 · IoT · Adaptive Arrhenius Model · Python</small>
-   <ul><li>Built an ESP32-based IoT food freshness predictor using an adaptive Arrhenius model for real-time shelf-life estimation in cold-chain environments, enabling scalable, low-cost deployment for food safety applications.</li><li>Indian patent application IN202641141837 A1 for the food-freshness monitoring system filed at IPO Chennai on 26 Nov 2026 and published on 4 Dec 2026; work presented at the ICCIDE 2026 conference (Dec 2026).</li></ul></div>
+   <ul><li>Built an ESP32-based IoT food freshness predictor using an adaptive Arrhenius model for real-time shelf-life estimation in cold-chain environments, enabling scalable, low-cost deployment for food safety applications.</li><li>Indian patent application IN202641141837 A1 for the food-freshness monitoring system filed at IPO Chennai on 26 Nov 2026 and published on 4 Dec 2026; work presented at the ICCIDE 2026 conference (28 Nov 2026).</li></ul></div>
   <div class="cvp"><b>BlockVerify</b> · <a href="https://github.com/innovation-space/course-project-submission-razor_hats" target="_blank" rel="noopener">GitHub ↗</a><small>Python · Algorand (TEAL v8) · Merkle Trees · Blockchain</small>
    <ul><li>Developed a blockchain-based ML model integrity verification system that uses Merkle hashing to store and validate model checkpoints on Algorand Testnet.</li><li>Ensured tamper-evident model provenance with on-chain verification, enabling trustless auditing of machine learning artifacts across distributed environments.</li></ul></div>
   <div class="cvp"><b>VoiceGuard – Safety &amp; Compliance Auditor for AI Voice Agents</b> (Yubi Challenge) · <a href="https://github.com/Aditya23bkt0091/yubi-challenge-voiceguard" target="_blank" rel="noopener">GitHub ↗</a><small>Python · scikit-learn · NumPy · Docker · GitHub Actions · pytest · Hypothesis · Dec 2026</small>
@@ -692,7 +704,7 @@ const P=[
  d:{ai:'Co-authored a symmetric cipher that chains ChaCha20, an LCG, a Fisher–Yates shuffle and a Laplace transform, with seed-based key generation. Presented at ICACM 2026 and accepted in Miskolc Mathematical Notes (Nov 2026).',sec:'Co-authored a multi-layer symmetric cipher: ChaCha20 as a secure PRNG, then an LCG, a Fisher–Yates shuffle and a Laplace transform for high-entropy ciphertext. Reaches about 85% of theoretical Shannon entropy and resists known-plaintext, differential and chosen-plaintext attacks. Accepted in Miskolc Mathematical Notes (Nov 2026).'},
  f:[['~85%','of max Shannon entropy'],['3','attack classes resisted']],s:'Python · ChaCha20 · Laplace transform',l:[],demo:'cs'},
 {id:'cg',m:['ai'],y:'2026',k:'Patent published · 4 Dec 2026',t:'PPSC Smart Cart / ColdGrid',
- d:{ai:'An ESP32 IoT device that predicts food freshness in cold chains, using an adaptive Arrhenius model to estimate shelf life in real time. Low-cost and built to scale; presented at ICCIDE 2026.',sec:'An ESP32 IoT device that predicts food freshness in cold chains with an adaptive Arrhenius model. Indian patent application IN202641141837 A1 filed at IPO Chennai and published on 4 Dec 2026.'},
+ d:{ai:'An ESP32 IoT device that predicts food freshness in cold chains, using an adaptive Arrhenius model to estimate shelf life in real time. Low-cost and built to scale; presented at ICCIDE 2026 (28 Nov).',sec:'An ESP32 IoT device that predicts food freshness in cold chains with an adaptive Arrhenius model. Indian patent application IN202641141837 A1 filed at IPO Chennai and published on 4 Dec 2026.'},
  f:[['ESP32','edge hardware'],['A1','patent published 4 Dec 2026']],s:'ESP32 · IoT · Adaptive Arrhenius model · Python',l:[['GitHub',GH+'/Cold-Grid']],demo:'cg'},
 {id:'bv',m:['sec','ai'],y:'2026',k:'Blockchain · ML integrity',t:'BlockVerify',
  d:{ai:'Stores and verifies ML model checkpoints on the Algorand Testnet with Merkle hashing, so anyone can audit where a model came from without trusting the person who trained it.',sec:'Tamper-evident model provenance: checkpoints are Merkle-hashed and verified on-chain (Algorand, TEAL v8), giving trustless auditing of ML artifacts across distributed environments.'},
@@ -907,7 +919,7 @@ function drawSpace(t){const dt=Math.min(50,t-(lastT||t));lastT=t;cx.clearRect(0,
   return c.life<c.max&&c.x>-300&&c.x<Wd+300&&c.y<Hd+300});
  sparks=sparks.filter(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.0004*dt;cx.fillStyle=rgba(p.col,Math.max(0,p.life/900).toFixed(3));cx.fillRect(p.x,p.y,2.4,2.4);return p.life>0});
  if(!document.hidden&&!RM)requestAnimationFrame(drawSpace)}
-const FACTS=['VoiceGuard audits about 900 calls a second on 2 cores.','The cryptosystem reaches about 85% of the max Shannon entropy.','148 automated tests keep VoiceGuard honest.','NTSE Stage 1, state rank 87 in Bihar.','58.75 out of 60 on the Cyber Security Assessment.','Best Boston Housing model: R² of 0.915.','VoiceGuard\'s red team throws 2,500 adversarial calls at it.','The ColdGrid patent was published on 4 Dec 2026.','The cryptosystem paper was accepted in Miskolc Mathematical Notes.'];
+const FACTS=['VoiceGuard audits about 900 calls a second on 2 cores.','The cryptosystem reaches about 85% of the max Shannon entropy.','148 automated tests keep VoiceGuard honest.','NTSE Stage 1, state rank 87 in Bihar.','58.75 out of 60 on the Cyber Security Assessment.','Best Boston Housing model: R² of 0.915.','VoiceGuard\'s red team throws 2,500 adversarial calls at it.','The ColdGrid patent was published on 4 Dec 2026.','The cryptosystem paper was accepted in Miskolc Mathematical Notes.','Presented "Blockchain-Checked Shelf Life for Multi-Party Supply Chains" at ICCIDE 2026.'];
 document.addEventListener('click',e=>{if(e.target.closest('a,button,input,textarea,select,label,.panel,.bh,nav,.term'))return;let best=null,bd=55;comets.forEach(c=>{if(c.type!=='c')return;const d=Math.hypot(c.x-e.clientX,c.y-e.clientY);if(d<bd){bd=d;best=c}});if(!best)return;comets=comets.filter(c=>c!==best);for(let i=0;i<46;i++){const a=Math.random()*6.283,v=.05+Math.random()*.3;sparks.push({x:best.x,y:best.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:600+Math.random()*500,col:[SC.a,SC.b,SC.c][i%3]})}caught++;toast(`☄ Comet #${caught} caught! ${FACTS[(caught-1)%FACTS.length]}`,3400);blip(1200,.2,'triangle');blip(1500,.25,'sine')});
 
 /* ---------- space: black hole ---------- */
