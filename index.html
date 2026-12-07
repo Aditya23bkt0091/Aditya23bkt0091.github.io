@@ -239,6 +239,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 .term .out .k{color:#00ff66}
 .term .out .e{color:#ff6b9a}
 .term form{display:flex;gap:8px;padding:8px 14px;border-top:1px solid #1d2a22}
+.tchips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-top:1px solid #1d2a22;scrollbar-width:thin;scroll-snap-type:x proximity}
+.tchips span{flex:none;align-self:center;color:#7fa98b;font-size:12px;margin-right:2px}
+.tchips button{flex:none;font:13px "Space Mono",monospace;color:#c8ffd4;background:#0c1510;border:1px solid #2a3a30;border-radius:99px;padding:0 12px;min-height:36px;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s}
+.tchips button:hover,.tchips button:focus-visible{border-color:#00ff66;color:#00ff66;outline:none}
 .term input{background:none;border:0;color:#fff;font:16px "Space Mono",monospace;padding:6px 0}
 .term input:focus-visible{outline:none}
 .termtip{position:fixed;right:16px;bottom:16px;z-index:30}
@@ -560,6 +564,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 <div class="term" id="term" role="dialog" aria-label="Terminal">
   <div class="tb"><span>aditya@portfolio: ~</span><button id="termX" aria-label="Close terminal">✕</button></div>
   <div class="out" id="tout"></div>
+  <div class="tchips" id="tchips" aria-label="Tap a command to run it"><span>tap:</span></div>
   <form id="tform"><span style="color:#00ff66">$</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -867,7 +872,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCV()});
 /* ---------- terminal ---------- */
 const term=$('#term'),tout=$('#tout'),tin=$('#tin');
 const say=(h)=>{tout.insertAdjacentHTML('beforeend',h+'\n');tout.scrollTop=tout.scrollHeight};
-function openTerm(){term.classList.add('open');setTimeout(()=>tin.focus(),200);if(!tout.textContent)say('<span class="k">aditya-os v1.0</span>  type <b>help</b> to start')}
+function openTerm(){chipLabels();term.classList.add('open');setTimeout(()=>tin.focus(),200);if(!tout.textContent)say('<span class="k">aditya-os v1.0</span>  type <b>help</b>, or tap a command below')}
 function closeTerm(){term.classList.remove('open')}
 const CMD={
  help:()=>'whoami · projects · skills · contact · resume\nmode ai|sec · theme cipher|synth|signal|matrix\nencrypt &lt;text&gt; · sound on|off · ls · clear · exit\n…and a few you\'ll have to guess',
@@ -888,7 +893,14 @@ const CMD={
  exit:()=>{closeTerm();return null},
  matrix:()=>{setSkin('matrix');return 'wake up, Aditya…'}
 };
-$('#tform').addEventListener('submit',e=>{e.preventDefault();const line=tin.value.trim();tin.value='';if(!line)return;say('<span class="k">$</span> '+esc(line));const [c,...a]=line.split(/\s+/);const f=CMD[c.toLowerCase()];if(!f){say('<span class="e">command not found: '+esc(c)+'</span>  (try help)');blip(160,.12,'sawtooth');return}const out=f(a);if(out!=null)say(out);blip(740,.05);if(c==='sudo'&&a.join(' ').startsWith('hire'))setTimeout(()=>{closeTerm();location.hash='contact'},900)});
+function runCmd(line){line=(line||'').trim();if(!line)return;say('<span class="k">$</span> '+esc(line));const [c,...a]=line.split(/\s+/);const f=CMD[c.toLowerCase()];if(!f){say('<span class="e">command not found: '+esc(c)+'</span>  (try help)');blip(160,.12,'sawtooth');return}const out=f(a);if(out!=null)say(out);blip(740,.05);if(c==='sudo'&&a.join(' ').startsWith('hire'))setTimeout(()=>{closeTerm();location.hash='contact'},900);chipLabels()}
+$('#tform').addEventListener('submit',e=>{e.preventDefault();const line=tin.value;tin.value='';runCmd(line)});
+const CHIPS=['help','whoami','projects','cat vg','skills','encrypt hello','@mode','@theme','resume','contact','sudo hire aditya','matrix','clear'];
+const chipCmd=k=>k==='@mode'?(root.dataset.mode==='ai'?'mode sec':'mode ai'):k==='@theme'?'theme '+SKINS[(SKINS.indexOf(root.dataset.skin)+1)%SKINS.length]:k;
+$('#tchips').insertAdjacentHTML('beforeend',CHIPS.map(k=>`<button type="button" data-chip="${k}"></button>`).join(''));
+function chipLabels(){$$('#tchips button').forEach(b=>b.textContent=chipCmd(b.dataset.chip))}
+chipLabels();
+$$('#tchips button').forEach(b=>b.addEventListener('click',()=>{runCmd(chipCmd(b.dataset.chip));if(matchMedia('(pointer:fine)').matches)tin.focus()}));
 $('#termBtn').addEventListener('click',openTerm);$('#termTip').addEventListener('click',openTerm);$('#termX').addEventListener('click',closeTerm);
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if(e.key==='Escape')closeTerm();else if(!typing&&!cvEl.classList.contains('open')&&(e.key==='t'||e.key==='T'||e.key==='`')){e.preventDefault();openTerm()}});
 
