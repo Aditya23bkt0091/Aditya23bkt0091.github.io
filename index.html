@@ -234,7 +234,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 .term{position:fixed;left:50%;bottom:16px;transform:translate(-50%,120%);width:min(760px,calc(100% - 24px));height:min(420px,70vh);z-index:50;background:#05070a;color:#c8ffd4;border:1px solid #2a3a30;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.9,.2,1);font:14px/1.5 "Space Mono",monospace}
 .term.open{transform:translate(-50%,0)}
 .term .tb{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #1d2a22;color:#7fa98b}
-.term .tb button{background:none;border:0;color:#7fa98b;font:inherit;cursor:pointer;min-height:32px;min-width:32px}
+.term .tb button{background:none;border:0;color:#7fa98b;font:inherit;cursor:pointer;min-height:44px;min-width:44px;font-size:18px}
 .term .out{flex:1;overflow:auto;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .term .out .k{color:#00ff66}
 .term .out .e{color:#ff6b9a}
@@ -246,6 +246,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 .term input{background:none;border:0;color:#fff;font:16px "Space Mono",monospace;padding:6px 0}
 .term input:focus-visible{outline:none}
 .termtip{position:fixed;right:16px;bottom:16px;z-index:30}
+@media(max-width:600px){.termtip{right:12px;bottom:12px;padding:0 14px;opacity:.92}.termtip .tt{display:none}}
 .toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:60;background:var(--hi);color:var(--on);font:700 14px Manrope,sans-serif;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 
@@ -573,7 +574,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
 
 <footer><span>© 2026 Aditya Kumar · Patna, Bihar</span><span>press <b>T</b> for the terminal · try <b>sudo hire</b></span></footer>
 
-<button class="btn termtip" id="termTip" aria-label="Open terminal">&gt;_ terminal</button>
+<button class="btn termtip" id="termTip" aria-label="Open terminal">&gt;_<span class="tt"> terminal</span></button>
 <div class="term" id="term" role="dialog" aria-label="Terminal">
   <div class="tb"><span>aditya@portfolio: ~</span><button id="termX" aria-label="Close terminal">✕</button></div>
   <div class="out" id="tout"></div>
