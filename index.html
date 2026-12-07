@@ -968,9 +968,9 @@ function bhFrame(now){if(!PS){requestAnimationFrame(bhFrame);return}
   for(const sg of [1,-1]){const dx=sg*m[0],dy=sg*m[1],dz=sg*m[2],pl=Math.hypot(dx,dy)||1e-3,len=L*pl,ex=c+dx/pl*len,ey=c+dy/pl*len,fw=Math.max(0,dz),w=rs*(1.1+fw*1.4),nx=-dy/pl,ny=dx/pl,al=Math.min(1,.42+.45*fw+.15*pHover);
    const gr=bx.createLinearGradient(c,c,ex,ey);gr.addColorStop(0,`rgba(215,238,255,${al.toFixed(3)})`);gr.addColorStop(.4,`rgba(120,185,255,${(al*.55).toFixed(3)})`);gr.addColorStop(1,'rgba(80,140,255,0)');bx.fillStyle=gr;bx.beginPath();bx.moveTo(c+nx*rs*.35,c+ny*rs*.35);bx.lineTo(ex+nx*w,ey+ny*w);bx.lineTo(ex-nx*w,ey-ny*w);bx.lineTo(c-nx*rs*.35,c-ny*rs*.35);bx.closePath();bx.fill();
    if(fw>.8){const fl=(fw-.8)*5,fg=bx.createRadialGradient(c,c,0,c,c,rs*9);fg.addColorStop(0,`rgba(230,245,255,${(.55*fl).toFixed(3)})`);fg.addColorStop(1,'rgba(120,180,255,0)');bx.fillStyle=fg;bx.fillRect(0,0,BW,BW)}}
-  bx.globalCompositeOperation='source-over';const sgr=bx.createRadialGradient(c-rs*.35,c-rs*.4,rs*.1,c,c,rs);sgr.addColorStop(0,'#ffffff');sgr.addColorStop(.35,'#b4e0ff');sgr.addColorStop(.75,'#3f7fff');sgr.addColorStop(1,'#123a9a');bx.fillStyle=sgr;bx.beginPath();bx.arc(c,c,rs,0,6.283);bx.fill();
+  bx.globalCompositeOperation='source-over';const sgr=bx.createRadialGradient(c-rs*.35,c-rs*.4,rs*.1,c,c,rs);sgr.addColorStop(0,'#f5ffff');sgr.addColorStop(.35,'#b8f2f0');sgr.addColorStop(.75,'#3fb4c4');sgr.addColorStop(1,'#0f4f66');bx.fillStyle=sgr;bx.beginPath();bx.arc(c,c,rs,0,6.283);bx.fill();
   bx.globalCompositeOperation='lighter';for(const sg of [1,-1]){if(sg*m[2]>-.2){const hx=c+sg*m[0]*rs*.85,hy=c+sg*m[1]*rs*.85,hr=rs*.45,g2=bx.createRadialGradient(hx,hy,0,hx,hy,hr);g2.addColorStop(0,'rgba(255,255,255,.9)');g2.addColorStop(1,'rgba(150,200,255,0)');bx.fillStyle=g2;bx.fillRect(hx-hr,hy-hr,hr*2,hr*2)}}
-  bx.strokeStyle='rgba(170,215,255,.7)';bx.lineWidth=1.5;bx.beginPath();bx.arc(c,c,rs*1.04,0,6.283);bx.stroke();bx.globalCompositeOperation='source-over'}
+  bx.strokeStyle='rgba(170,235,240,.8)';bx.lineWidth=1.5;bx.beginPath();bx.arc(c,c,rs*1.04,0,6.283);bx.stroke();bx.globalCompositeOperation='source-over'}
  if(!RM)requestAnimationFrame(bhFrame)}
 /* pulsar sound: generated in the browser, a radio-pulse tick ~11.2 times a second over faint static */
 let pAud=null;
