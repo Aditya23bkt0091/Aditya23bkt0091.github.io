@@ -949,7 +949,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a,button,input,textar
 
 /* ---------- space: pulsar (Vela-style neutron star) ---------- */
 const bhc=$('#bhc'),bx=bhc.getContext('2d');let BW=0,PS=null,bhSeen=true,pHover=0,pListen=false,pMute=false,pVis=0;const VELA=11.2;const pj=[];const NJ=isPhone?260:600;
-function bhSize(){const r=bhc.getBoundingClientRect();if(!r.width)return;const d=isPhone?1.5:Math.min(2,devicePixelRatio||1);BW=r.width;bhc.width=BW*d;bhc.height=BW*d;bx.setTransform(d,0,0,d,0,0);const k=BW/1.28;PS={c:BW/2,rs:k*.085,L:BW*.62};pj.length=0}
+function bhSize(){const r=bhc.getBoundingClientRect();if(!r.width)return;const d=isPhone?1.5:Math.min(2,devicePixelRatio||1);BW=r.width;bhc.width=BW*d;bhc.height=BW*d;bx.setTransform(d,0,0,d,0,0);const k=BW/1.28;PS={c:BW/2,rs:k*.07,L:BW*.62};pj.length=0}
 const bhRO=new ResizeObserver(bhSize);bhRO.observe(bhc);
 function bhRecolor(){}
 const bhEl=$('#bh');
@@ -957,7 +957,7 @@ function bhFrame(now){if(!PS){requestAnimationFrame(bhFrame);return}
  if(bhSeen){const {c,rs,L}=PS;pHover+=((bhEl.matches(':hover')?1:0)-pHover)*.1;
   bx.globalCompositeOperation='destination-out';bx.fillStyle=RM?'#000':'rgba(0,0,0,.42)';bx.fillRect(0,0,BW,BW);
   bx.globalCompositeOperation='lighter';
-  const ph=RM?1.3:2*Math.PI*VELA*(now||0)/1000,rz=.28,q0=Math.sqrt(1-rz*rz),rx=Math.sin(.42)*q0,ry=-Math.cos(.42)*q0,n1=Math.hypot(rx,ry),e1=[ry/n1,-rx/n1,0],e2=[ry*e1[2]-rz*e1[1],rz*e1[0]-rx*e1[2],rx*e1[1]-ry*e1[0]],ca=Math.cos(.62),sa=Math.sin(.62),cp=Math.cos(ph),sp=Math.sin(ph);
+  const ph=RM?1.3:2*Math.PI*VELA*(now||0)/1000,rz=.28,q0=Math.sqrt(1-rz*rz),rx=Math.sin(.06)*q0,ry=-Math.cos(.06)*q0,n1=Math.hypot(rx,ry),e1=[ry/n1,-rx/n1,0],e2=[ry*e1[2]-rz*e1[1],rz*e1[0]-rx*e1[2],rx*e1[1]-ry*e1[0]],ca=Math.cos(.62),sa=Math.sin(.62),cp=Math.cos(ph),sp=Math.sin(ph);
   const m=[ca*rx+sa*(cp*e1[0]+sp*e2[0]),ca*ry+sa*(cp*e1[1]+sp*e2[1]),ca*rz+sa*(cp*e1[2]+sp*e2[2])];
   const hg=bx.createRadialGradient(c,c,rs,c,c,rs*7);hg.addColorStop(0,`rgba(90,160,255,${(.1+.06*pHover).toFixed(3)})`);hg.addColorStop(1,'rgba(90,160,255,0)');bx.fillStyle=hg;bx.fillRect(0,0,BW,BW);
   const ux=rx/n1,uy=ry/n1,px=-uy,py=ux;
@@ -997,9 +997,13 @@ const skinObs=new MutationObserver(()=>{readSC();buildNeb();bhRecolor();if(typeo
 const cz=$('#cosmos'),cc=cz.getContext('2d'),heroEl=$('#top'),eraEl=$('#era'),bhHint=$('.bhhint');
 let CW=0,CH=0,cNeb=null,cBack=null,cStars=[],bbP=[],snP=[],CC={x:0,y:0},BHP={x:0,y:0},cSeen=true,cT0=null,cRun=false,eraNow=-1;
 const CYC=36,PAL=[[255,79,163],[255,79,163],[224,70,200],[150,95,255],[80,150,255],[255,140,95]];
-const ERAS=[[0,'13.8 billion years ago · the Big Bang'],[2.2,'gas clouds gather into nebulae'],[5,'the first stars ignite'],[9,'a giant star runs out of fuel'],[13,'supernova'],[15.5,'a pulsar is born · a neutron star spinning ~11 times a second'],[33.5,'…and the cycle begins again']];
+const ERAS=[[0,'13.8 billion years ago · the Big Bang'],[2.2,'gas clouds gather into nebulae'],[5,'the first stars ignite'],[9,'a giant star runs out of fuel'],[13,'supernova'],[14.4,'Lord Shiva awakens · the chakras light up'],[16.2,"a pulsar is born at Lord Shiva's heart · ~11 spins a second"],[33.5,'…and the cycle begins again']];
 const sm=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
 const NEB_MODE='vela';let cGlow=[[120,175,255],[80,210,235]];
+const shImg=new Image();let shCv=null,shBox=null;const SH_HEART=[.503,.455],SH_CHAKRA=[.941,.843,.693,.597,.546,.455,.233,.189,.135,.093];
+shImg.onload=()=>{if(CW)cBuild()};shImg.src='shiva.jpg';
+function shBuild(narrow){if(!shImg.complete||!shImg.naturalWidth)return;const SH=CH*(narrow?.98:1.18),SW=SH*shImg.naturalWidth/shImg.naturalHeight;shBox={x:BHP.x-SH_HEART[0]*SW,y:BHP.y-SH_HEART[1]*SH,w:SW,h:SH};
+ shCv=document.createElement('canvas');shCv.width=Math.round(SW);shCv.height=Math.round(SH);const n=shCv.getContext('2d');n.drawImage(shImg,0,0,SW,SH);n.globalCompositeOperation='destination-in';n.save();n.translate(SW*.5,SH*.47);n.scale(1,SH/SW*.62);const R=SW*.62,gr=n.createRadialGradient(0,0,R*.45,0,0,R);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');n.fillStyle=gr;n.fillRect(-R,-R,R*2,R*2);n.restore()}
 function nebPal(){const T={
  vela:{back:['#0a1d3a','#060d22','#03050c'],neb:[[16,36,100],[38,105,210],[78,200,235],[215,240,255]],sn:[[90,200,235],[140,170,255],[110,165,255],[210,240,255]],glow:[[120,175,255],[80,210,235]]},
  hubble:{back:['#0b1b1e','#061013','#03060a'],neb:[[10,58,74],[34,160,165],[230,170,76],[255,238,200]],sn:[[240,180,90],[255,214,150],[90,200,210],[230,250,255]],glow:[[80,200,210],[240,180,90]]},
@@ -1022,7 +1026,7 @@ function cBuild(){let sd=42;const r=()=>(sd=sd*16807%2147483647)/2147483647,g=()
  const narrow=CW<820;CC={x:CW*(narrow?.55:.6),y:CH*(narrow?.32:.4)};
  const hb=heroEl.getBoundingClientRect(),bb=$('#bh').getBoundingClientRect();BHP={x:bb.left-hb.left+bb.width/2,y:bb.top-hb.top+bb.height/2};
  const P=nebPal();cBack=cc.createRadialGradient(CC.x,CC.y,0,CC.x,CC.y,Math.max(CW,CH)*.85);cBack.addColorStop(0,P.back[0]);cBack.addColorStop(.5,P.back[1]);cBack.addColorStop(1,P.back[2]);
- const w=Math.max(60,Math.ceil(CW/3)),h=Math.max(40,Math.ceil(CH/3));cNeb=nebTex(w,h,P.neb,CC.x/3,CC.y/3);
+ const w=Math.max(60,Math.ceil(CW/3)),h=Math.max(40,Math.ceil(CH/3));cNeb=nebTex(w,h,P.neb,CC.x/3,CC.y/3);shBuild(narrow);
  const SCOL=[[255,255,255],[255,255,255],[255,255,255],[190,215,255],[190,215,255],[255,225,170]];
  cStars=Array.from({length:isPhone?120:240},(_,i)=>{const cl=i<(isPhone?66:132);return{x:cl?CC.x+g()*CW*.17:r()*CW,y:cl?CC.y+g()*CH*.22:r()*CH,t:cl?5+r()*4.5:3.5+r()*6,b:.4+r()*.6,s:.7+r()*1.6,sp:r()<.12,L:6+r()*18,c:SCOL[Math.floor(r()*SCOL.length)],f:.5+r(),p:r()*6.28}});
  bbP=Array.from({length:isPhone?320:650},()=>{const a=r()*6.283;return{dx:Math.cos(a),dy:Math.sin(a),v:.15+Math.pow(r(),.6)*.85,s:.8+r()*1.6,a:.5+r()*.5}});
@@ -1036,7 +1040,12 @@ const cIO=new IntersectionObserver(es=>{cSeen=es[0].isIntersecting});cIO.observe
 function cDraw(t,now){cc.globalCompositeOperation='source-over';cc.clearRect(0,0,CW,CH);const light=SC.light,out=1-sm(33.5,35.8,t);
  if(!light){cc.fillStyle=cBack;cc.fillRect(0,0,CW,CH)}
  const na=sm(1.2,7,t)*out*(light?.6:1);if(na>0&&cNeb){cc.globalAlpha=na;const k=1.04+.02*Math.sin(now/7000);cc.drawImage(cNeb,(CW-CW*k)/2+Math.sin(now/9000)*14,(CH-CH*k)/2,CW*k,CH*k);cc.globalAlpha=1}
+ const awake=sm(14.2,17.2,t)*(1-sm(33.5,35.8,t));
+ if(shCv&&shBox){cc.globalAlpha=(light?.55:1)*(.3+.66*awake);cc.drawImage(shCv,shBox.x,shBox.y,shBox.w,shBox.h);cc.globalAlpha=1}
  cc.globalCompositeOperation='lighter';
+ if(shBox){const kx=shBox.x+SH_HEART[0]*shBox.w,y0=SH_CHAKRA[0],y1=SH_CHAKRA[SH_CHAKRA.length-1],kp=sm(13.4,16.4,t)*(1-sm(33.5,35.8,t)),ky=y0+(y1-y0)*sm(13.4,16.4,t);
+  SH_CHAKRA.forEach((f,i)=>{const lit=(t>13.4&&ky<=f+.005)?awake:0;let fl=0;if(t>13.4&&t<16.6)fl=Math.exp(-(((ky-f)/.025)**2));const a=Math.min(1,lit*.38*(.7+.3*Math.sin(now/800+i))+fl*.9);if(a<.02)return;const cy=shBox.y+f*shBox.h,R=10+fl*26,gr=cc.createRadialGradient(kx,cy,0,kx,cy,R);gr.addColorStop(0,`rgba(225,240,255,${a.toFixed(3)})`);gr.addColorStop(.4,`rgba(120,180,255,${(a*.5).toFixed(3)})`);gr.addColorStop(1,'rgba(90,150,255,0)');cc.fillStyle=gr;cc.fillRect(kx-R,cy-R,R*2,R*2)});
+  if(t>13.4&&t<16.6){const cy=shBox.y+ky*shBox.h,gr=cc.createRadialGradient(kx,cy,0,kx,cy,34);gr.addColorStop(0,'rgba(240,248,255,.9)');gr.addColorStop(.3,'rgba(140,195,255,.5)');gr.addColorStop(1,'rgba(90,150,255,0)');cc.fillStyle=gr;cc.fillRect(kx-34,cy-34,68,68);cc.strokeStyle=`rgba(170,215,255,${(.35*kp).toFixed(3)})`;cc.lineWidth=2;cc.beginPath();cc.moveTo(kx,shBox.y+y0*shBox.h);cc.lineTo(kx,cy);cc.stroke()}}
  for(const st of cStars){const a=sm(st.t,st.t+.8,t)*out;if(a<=0)continue;const al=a*st.b*(.65+.35*Math.sin(now/600*st.f+st.p)),col=light?[70,45,120]:st.c,z=st.s;cc.fillStyle=rgba(col,al.toFixed(3));cc.fillRect(st.x-z/2,st.y-z/2,z,z);
   if(st.sp){const L=st.L*a;cc.strokeStyle=rgba(col,(al*.55).toFixed(3));cc.lineWidth=.8;cc.beginPath();cc.moveTo(st.x-L,st.y);cc.lineTo(st.x+L,st.y);cc.moveTo(st.x,st.y-L);cc.lineTo(st.x,st.y+L);cc.stroke();const gr=cc.createRadialGradient(st.x,st.y,0,st.x,st.y,z*3.5);gr.addColorStop(0,rgba(col,(al*.5).toFixed(3)));gr.addColorStop(1,rgba(col,0));cc.fillStyle=gr;cc.fillRect(st.x-z*3.5,st.y-z*3.5,z*7,z*7)}}
  const O={x:CW*.5,y:CH*.42},MR=Math.hypot(CW,CH)*.6;
