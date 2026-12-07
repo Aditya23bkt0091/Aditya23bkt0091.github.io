@@ -8,7 +8,8 @@ Personal portfolio of Aditya Kumar, CSE undergraduate at VIT Vellore (CGPA 9.06)
 
 - **Cipher machine**: a browser version of my cryptosystem pipeline (ChaCha20 → LCG → Fisher–Yates → Laplace n! step), with decrypt and a Shannon entropy meter
 - **AI ⇄ SEC switch**: the whole site re-orders around ML or security work
-- **Black hole hero**, nebula background and catchable comets
+- **Cosmic timeline hero**: Big Bang → nebula → first stars → supernova → a spinning pulsar you can listen to
+- Nebula background and catchable comets
 - **Projects as a solar system**, each with a small live demo:
   - [VoiceGuard](https://github.com/Aditya23bkt0091/yubi-challenge-voiceguard): real-time compliance guard (ALLOW / WARN / BLOCK)
   - [ColdGrid](https://github.com/Aditya23bkt0091/Cold-Grid): interactive ESP32 board with an Arrhenius shelf-life model
@@ -18,7 +19,7 @@ Personal portfolio of Aditya Kumar, CSE undergraduate at VIT Vellore (CGPA 9.06)
 
 ## Tech
 
-A single static `index.html`: hand-written HTML, CSS and vanilla JavaScript, with Canvas 2D for the black hole and space effects, SVG for the board and solar system, and the Web Crypto API for SHA-256. No build step, no framework. Hosted on GitHub Pages.
+A single static `index.html`: hand-written HTML, CSS and vanilla JavaScript, with Canvas 2D for the pulsar and space effects, the Web Audio API for the pulsar sound, SVG for the board and solar system, and the Web Crypto API for SHA-256. No build step, no framework. Hosted on GitHub Pages.
 
 ## Contact
 

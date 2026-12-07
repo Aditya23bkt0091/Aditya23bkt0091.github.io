@@ -85,7 +85,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;fl
 .htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"n b" "m b";gap:18px 32px;align-items:center}
 #nm{grid-area:n;align-self:end}
 .hmeta{grid-area:m;align-self:start}
-.bh{grid-area:b;position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center;cursor:crosshair}
+.bh{grid-area:b;position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center;cursor:pointer}
 .bh canvas{position:absolute;left:-14%;top:-14%;width:128%;height:128%}
 .bhhint{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:13px "Space Mono",monospace;color:var(--mute);margin:0;pointer-events:none}
 .role{font:700 clamp(18px,2.2vw,24px) Unbounded,sans-serif;color:var(--hi);margin:0 0 10px}
@@ -385,7 +385,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px
   <div class="wrap">
     <div class="htop">
       <h1 class="name" id="nm"><span data-scr="ADITYA">ADITYA</span><br><span class="o" data-scr="KUMAR">KUMAR</span></h1>
-      <div class="bh" id="bh"><canvas id="bhc" aria-label="Animated black hole. Click to feed it." role="img"></canvas><p class="bhhint">hover to spin it up · click to feed it</p></div>
+      <div class="bh" id="bh"><canvas id="bhc" aria-label="Animated spinning pulsar. Click to hear it." role="img"></canvas><p class="bhhint">click to hear it · spins ~11 times a second</p></div>
       <div class="hmeta">
         <p class="role" id="role">ML systems &amp; full-stack engineer</p>
         <p class="tag" id="tag">I train models that explain themselves and build systems that keep up: about 900 calls a second, every flag tied to the sentence that caused it.</p>
@@ -946,34 +946,47 @@ function drawSpace(t){const dt=Math.min(50,t-(lastT||t));lastT=t;cx.clearRect(0,
 const FACTS=['VoiceGuard audits about 900 calls a second on 2 cores.','The cryptosystem reaches about 85% of the max Shannon entropy.','148 automated tests keep VoiceGuard honest.','NTSE Stage 1, state rank 87 in Bihar.','58.75 out of 60 on the Cyber Security Assessment.','Best Boston Housing model: R² of 0.915.','VoiceGuard\'s red team throws 2,500 adversarial calls at it.','The ColdGrid patent was published on 4 Dec 2026.','The cryptosystem paper was accepted in Miskolc Mathematical Notes.','Presented "Blockchain-Checked Shelf Life for Multi-Party Supply Chains" at ICCIDE 2026.'];
 document.addEventListener('click',e=>{if(e.target.closest('a,button,input,textarea,select,label,.panel,.bh,nav,.term'))return;let best=null,bd=55;comets.forEach(c=>{if(c.type!=='c')return;const d=Math.hypot(c.x-e.clientX,c.y-e.clientY);if(d<bd){bd=d;best=c}});if(!best)return;comets=comets.filter(c=>c!==best);for(let i=0;i<46;i++){const a=Math.random()*6.283,v=.05+Math.random()*.3;sparks.push({x:best.x,y:best.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:600+Math.random()*500,col:[SC.a,SC.b,SC.c][i%3]})}caught++;toast(`☄ Comet #${caught} caught! ${FACTS[(caught-1)%FACTS.length]}`,3400);blip(1200,.2,'triangle');blip(1500,.25,'sine')});
 
-/* ---------- space: black hole ---------- */
-const bhc=$('#bhc'),bx=bhc.getContext('2d');let BW=0,BH=null,bhSpin=1,bhTarget=1,bhSeen=true;const bp=[];const NP=isPhone?700:1600;
-function bpNew(extra){const r=BH.rmin+(BH.rmax-BH.rmin)*Math.pow(Math.random(),1.7);const p={r,t:Math.random()*6.283,sz:Math.random()*1.4+.6,in:0,x:!!extra};bpCol(p);return p}
-function bpCol(p){const f=Math.min(1,Math.max(0,(p.r-BH.rmin)/(BH.rmax-BH.rmin)));const outer=root.dataset.mode==='sec'?SC.b:SC.c;p.col=f<.12?mix([255,255,255],SC.hi,f/.12):f<.5?mix(SC.hi,outer,(f-.12)/.38):outer}
-function bhSize(){const r=bhc.getBoundingClientRect();if(!r.width)return;const d=isPhone?1.5:Math.min(2,devicePixelRatio||1);BW=r.width;bhc.width=BW*d;bhc.height=BW*d;bx.setTransform(d,0,0,d,0,0);const k=BW/1.28;BH={c:BW/2,rh:k*.13,rmin:k*.19,rmax:k*.5};bp.length=0;for(let i=0;i<NP;i++)bp.push(bpNew())}
+/* ---------- space: pulsar (Vela-style neutron star) ---------- */
+const bhc=$('#bhc'),bx=bhc.getContext('2d');let BW=0,PS=null,bhSeen=true,pHover=0,pListen=false,pMute=false,pVis=0;const VELA=11.2;const pj=[];const NJ=isPhone?260:600;
+function bhSize(){const r=bhc.getBoundingClientRect();if(!r.width)return;const d=isPhone?1.5:Math.min(2,devicePixelRatio||1);BW=r.width;bhc.width=BW*d;bhc.height=BW*d;bx.setTransform(d,0,0,d,0,0);const k=BW/1.28;PS={c:BW/2,rs:k*.085,L:BW*.62};pj.length=0}
 const bhRO=new ResizeObserver(bhSize);bhRO.observe(bhc);
-function bhRecolor(){if(BH)bp.forEach(bpCol)}
-function bhFrame(){if(!BH){requestAnimationFrame(bhFrame);return}
- if(bhSeen){const {c,rh,rmin}=BH,tilt=.24;bhSpin+=(bhTarget-bhSpin)*.04;
-  bx.globalCompositeOperation='destination-out';bx.fillStyle=RM?'#000':'rgba(0,0,0,.26)';bx.fillRect(0,0,BW,BW);
-  bx.globalCompositeOperation='lighter';
-  const halo=bx.createRadialGradient(c,c,rh,c,c,BH.rmax*1.25);halo.addColorStop(0,rgba(SC.hi,.05));halo.addColorStop(1,rgba(SC.hi,0));bx.fillStyle=halo;bx.fillRect(0,0,BW,BW);
-  const front=[];
-  for(let i=bp.length-1;i>=0;i--){const p=bp[i];p.t+=bhSpin*.016*Math.pow(rmin/p.r,1.5)*1.6;if(p.in){p.r-=p.in;p.in*=1.015;bpCol(p)}
-   if(p.r<rh*1.02){if(p.x){bp.splice(i,1);continue}Object.assign(p,bpNew());continue}
-   const s=Math.sin(p.t),co=Math.cos(p.t),dop=.45+.55*(1+co)/2;
-   if(s>0){front.push(p);continue}
-   const x=c+p.r*co,y=c+p.r*s*tilt;bx.fillStyle=rgba(p.col,(.55*dop).toFixed(3));bx.fillRect(x,y,p.sz,p.sz*.8);
-   const rl=rh*1.16+(p.r-rmin)*.34;bx.fillStyle=rgba(p.col,(.6*dop).toFixed(3));bx.fillRect(c+rl*co,c+rl*s,p.sz,p.sz);
-   bx.fillStyle=rgba(p.col,(.14*dop).toFixed(3));bx.fillRect(c+rl*.92*co,c-rl*.8*s,p.sz*.7,p.sz*.7)}
-  bx.globalCompositeOperation='source-over';bx.fillStyle='#000';bx.beginPath();bx.arc(c,c,rh,0,6.283);bx.fill();
-  bx.globalCompositeOperation='lighter';bx.strokeStyle=rgba(SC.hi,.12);bx.lineWidth=7;bx.beginPath();bx.arc(c,c,rh*1.05,0,6.283);bx.stroke();bx.strokeStyle='rgba(255,255,255,.55)';bx.lineWidth=1.2;bx.beginPath();bx.arc(c,c,rh*1.02,0,6.283);bx.stroke();
-  front.forEach(p=>{const co=Math.cos(p.t),dop=.45+.55*(1+co)/2;bx.fillStyle=rgba(p.col,(.7*dop).toFixed(3));bx.fillRect(c+p.r*co,c+p.r*Math.sin(p.t)*tilt,p.sz*1.1,p.sz*.8)});
-  bx.globalCompositeOperation='source-over'}
- if(!RM)requestAnimationFrame(bhFrame)}
+function bhRecolor(){}
 const bhEl=$('#bh');
-bhEl.addEventListener('pointerenter',()=>bhTarget=3.2);bhEl.addEventListener('pointerleave',()=>bhTarget=1);
-bhEl.addEventListener('click',e=>{if(!BH)return;const r=bhc.getBoundingClientRect(),k=BW/r.width;const a=Math.atan2((e.clientY-r.top)*k-BH.c,(e.clientX-r.left)*k-BH.c);for(let i=0;i<160&&bp.length<NP+600;i++){const p={r:BH.rmax*(1+Math.random()*.25),t:a+(Math.random()-.5)*.9,sz:Math.random()*1.6+.7,in:.25+Math.random()*.6,x:true};bpCol(p);bp.push(p)}bhTarget=4.5;setTimeout(()=>bhTarget=bhEl.matches(':hover')?3.2:1,1400);blip(220,.5,'sine');blip(110,.7,'sine')});
+function bhFrame(now){if(!PS){requestAnimationFrame(bhFrame);return}
+ if(bhSeen){const {c,rs,L}=PS;pHover+=((bhEl.matches(':hover')?1:0)-pHover)*.1;
+  bx.globalCompositeOperation='destination-out';bx.fillStyle=RM?'#000':'rgba(0,0,0,.42)';bx.fillRect(0,0,BW,BW);
+  bx.globalCompositeOperation='lighter';
+  const ph=RM?1.3:2*Math.PI*VELA*(now||0)/1000,rz=.28,q0=Math.sqrt(1-rz*rz),rx=Math.sin(.42)*q0,ry=-Math.cos(.42)*q0,n1=Math.hypot(rx,ry),e1=[ry/n1,-rx/n1,0],e2=[ry*e1[2]-rz*e1[1],rz*e1[0]-rx*e1[2],rx*e1[1]-ry*e1[0]],ca=Math.cos(.62),sa=Math.sin(.62),cp=Math.cos(ph),sp=Math.sin(ph);
+  const m=[ca*rx+sa*(cp*e1[0]+sp*e2[0]),ca*ry+sa*(cp*e1[1]+sp*e2[1]),ca*rz+sa*(cp*e1[2]+sp*e2[2])];
+  const hg=bx.createRadialGradient(c,c,rs,c,c,rs*7);hg.addColorStop(0,`rgba(90,160,255,${(.1+.06*pHover).toFixed(3)})`);hg.addColorStop(1,'rgba(90,160,255,0)');bx.fillStyle=hg;bx.fillRect(0,0,BW,BW);
+  const ux=rx/n1,uy=ry/n1,px=-uy,py=ux;
+  if(!RM)for(let i=0;i<(isPhone?3:6);i++)if(pj.length<NJ)pj.push({d:Math.random()<.5?1:-1,s:rs*1.05,v:(1.2+Math.random()*2.4)*BW/600,o:(Math.random()-.5)*rs*.9,z:.6+Math.random()*1.4});
+  for(let i=pj.length-1;i>=0;i--){const q=pj[i];q.s+=q.v;const f=1-q.s/(BW*.55);if(f<=0){pj.splice(i,1);continue}const sp2=1+q.s/rs*.08;bx.fillStyle=`rgba(150,205,255,${(f*.7).toFixed(3)})`;bx.fillRect(c+ux*q.d*q.s+px*q.o*sp2,c+uy*q.d*q.s+py*q.o*sp2,q.z,q.z)}
+  const tt=(now||0)/1000;bx.save();bx.translate(c,c);bx.rotate(Math.atan2(py,px));bx.strokeStyle='rgba(120,180,255,.2)';bx.lineWidth=1.2;for(const k of [3.2,4.4]){bx.beginPath();bx.ellipse(0,0,rs*k,rs*k*.32,0,0,6.283);bx.stroke()}
+  bx.fillStyle='rgba(170,215,255,.55)';for(let i=0;i<40;i++){const an=i/40*6.283+tt*(i%2?.9:.6),k=i%2?3.2:4.4;bx.fillRect(Math.cos(an)*rs*k,Math.sin(an)*rs*k*.32,1.6,1.6)}bx.restore();
+  for(const sg of [1,-1]){const dx=sg*m[0],dy=sg*m[1],dz=sg*m[2],pl=Math.hypot(dx,dy)||1e-3,len=L*pl,ex=c+dx/pl*len,ey=c+dy/pl*len,fw=Math.max(0,dz),w=rs*(1.1+fw*1.4),nx=-dy/pl,ny=dx/pl,al=Math.min(1,.42+.45*fw+.15*pHover);
+   const gr=bx.createLinearGradient(c,c,ex,ey);gr.addColorStop(0,`rgba(215,238,255,${al.toFixed(3)})`);gr.addColorStop(.4,`rgba(120,185,255,${(al*.55).toFixed(3)})`);gr.addColorStop(1,'rgba(80,140,255,0)');bx.fillStyle=gr;bx.beginPath();bx.moveTo(c+nx*rs*.35,c+ny*rs*.35);bx.lineTo(ex+nx*w,ey+ny*w);bx.lineTo(ex-nx*w,ey-ny*w);bx.lineTo(c-nx*rs*.35,c-ny*rs*.35);bx.closePath();bx.fill();
+   if(fw>.8){const fl=(fw-.8)*5,fg=bx.createRadialGradient(c,c,0,c,c,rs*9);fg.addColorStop(0,`rgba(230,245,255,${(.55*fl).toFixed(3)})`);fg.addColorStop(1,'rgba(120,180,255,0)');bx.fillStyle=fg;bx.fillRect(0,0,BW,BW)}}
+  bx.globalCompositeOperation='source-over';const sgr=bx.createRadialGradient(c-rs*.35,c-rs*.4,rs*.1,c,c,rs);sgr.addColorStop(0,'#ffffff');sgr.addColorStop(.35,'#b4e0ff');sgr.addColorStop(.75,'#3f7fff');sgr.addColorStop(1,'#123a9a');bx.fillStyle=sgr;bx.beginPath();bx.arc(c,c,rs,0,6.283);bx.fill();
+  bx.globalCompositeOperation='lighter';for(const sg of [1,-1]){if(sg*m[2]>-.2){const hx=c+sg*m[0]*rs*.85,hy=c+sg*m[1]*rs*.85,hr=rs*.45,g2=bx.createRadialGradient(hx,hy,0,hx,hy,hr);g2.addColorStop(0,'rgba(255,255,255,.9)');g2.addColorStop(1,'rgba(150,200,255,0)');bx.fillStyle=g2;bx.fillRect(hx-hr,hy-hr,hr*2,hr*2)}}
+  bx.strokeStyle='rgba(170,215,255,.7)';bx.lineWidth=1.5;bx.beginPath();bx.arc(c,c,rs*1.04,0,6.283);bx.stroke();bx.globalCompositeOperation='source-over'}
+ if(!RM)requestAnimationFrame(bhFrame)}
+/* pulsar sound: generated in the browser, a radio-pulse tick ~11.2 times a second over faint static */
+let pAud=null;
+function pAudInit(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){return false}
+ if(!pAud){const sr=actx.sampleRate,buf=actx.createBuffer(1,Math.round(sr*.03),sr),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const master=actx.createGain();master.gain.value=0;master.connect(actx.destination);
+  const nb=actx.createBuffer(1,sr*2,sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const hiss=actx.createBufferSource();hiss.buffer=nb;hiss.loop=true;const hf=actx.createBiquadFilter();hf.type='bandpass';hf.frequency.value=900;hf.Q.value=.6;const hgn=actx.createGain();hgn.gain.value=.05;hiss.connect(hf);hf.connect(hgn);hgn.connect(master);hiss.start();
+  pAud={buf,master,next:0,on:false}}return true}
+function pPulse(t){const amp=.55+Math.random()*.45,src=actx.createBufferSource();src.buffer=pAud.buf;const bpf=actx.createBiquadFilter();bpf.type='bandpass';bpf.frequency.value=1300+Math.random()*400;bpf.Q.value=1.4;const g=actx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.028);src.connect(bpf);bpf.connect(g);g.connect(pAud.master);src.start(t);src.stop(t+.03);
+ const o=actx.createOscillator();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(60,t+.03);const og=actx.createGain();og.gain.setValueAtTime(.35*amp,t);og.gain.exponentialRampToValueAtTime(.001,t+.035);o.connect(og);og.connect(pAud.master);o.start(t);o.stop(t+.04)}
+function pAudible(){return !pMute&&(sound||pListen)}
+function pAudioTick(){const want=pAudible()&&bhSeen&&pVis>.5&&!document.hidden;if(!want){if(pAud&&pAud.on){pAud.master.gain.setTargetAtTime(0,actx.currentTime,.05);pAud.on=false}return}
+ if(!pAudInit())return;if(!pAud.on){pAud.on=true;pAud.master.gain.setTargetAtTime(.5,actx.currentTime,.08);pAud.next=Math.max(pAud.next,actx.currentTime+.05)}while(pAud.next<actx.currentTime+.12){pPulse(pAud.next);pAud.next+=1/VELA}}
+setInterval(pAudioTick,30);
+function pHint(){const h=$('.bhhint');if(h)h.textContent=pAudible()?'listening · click to mute':'click to hear it · spins ~11 times a second'}
+bhEl.addEventListener('click',()=>{if(pAudible()){pListen=false;pMute=true}else{pMute=false;pListen=true;pAudInit();if(pVis<.5)toast('The pulsar forms after the supernova. It starts ticking then.',2600)}pHint()});
+$('#sndBtn').addEventListener('click',()=>{if(sound)pMute=false;pHint()});
 const bhIO=new IntersectionObserver(es=>{bhSeen=es[0].isIntersecting});bhIO.observe(bhEl);
 if(RM){setTimeout(()=>{for(let i=0;i<3;i++)bhFrame()},300)}else requestAnimationFrame(bhFrame);
 if(!RM){requestAnimationFrame(drawSpace);document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastT=0;requestAnimationFrame(drawSpace)}})}else{requestAnimationFrame(drawSpace)}
@@ -983,7 +996,7 @@ const skinObs=new MutationObserver(()=>{readSC();buildNeb();bhRecolor()});skinOb
 const cz=$('#cosmos'),cc=cz.getContext('2d'),heroEl=$('#top'),eraEl=$('#era'),bhHint=$('.bhhint');
 let CW=0,CH=0,cNeb=null,cBack=null,cStars=[],bbP=[],snP=[],CC={x:0,y:0},BHP={x:0,y:0},cSeen=true,cT0=null,cRun=false,eraNow=-1;
 const CYC=36,PAL=[[255,79,163],[255,79,163],[224,70,200],[150,95,255],[80,150,255],[255,140,95]];
-const ERAS=[[0,'13.8 billion years ago · the Big Bang'],[2.2,'gas clouds gather into nebulae'],[5,'the first stars ignite'],[9,'a giant star runs out of fuel'],[13,'supernova'],[15.5,'a black hole is born'],[33.5,'…and the cycle begins again']];
+const ERAS=[[0,'13.8 billion years ago · the Big Bang'],[2.2,'gas clouds gather into nebulae'],[5,'the first stars ignite'],[9,'a giant star runs out of fuel'],[13,'supernova'],[15.5,'a pulsar is born · a neutron star spinning ~11 times a second'],[33.5,'…and the cycle begins again']];
 const sm=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
 function cRestart(){cT0=null;cRun=true;eraNow=-1}
 function cBuild(){let sd=42;const r=()=>(sd=sd*16807%2147483647)/2147483647,g=()=>(r()+r()+r()-1.5)/1.5;
@@ -1028,7 +1041,7 @@ function cDraw(t,now){cc.globalCompositeOperation='source-over';cc.clearRect(0,0
    cc.lineWidth=1.1;for(let i=0;i<snP.length;i+=3){const q=snP[i],rr=R*(q.rr+q.off);cc.strokeStyle=rgba(q.c,(q.a*fade*.55).toFixed(3));cc.beginPath();cc.moveTo(BHP.x+q.co*rr*.94,BHP.y+q.si*rr*.94);cc.lineTo(BHP.x+q.co*rr*1.06,BHP.y+q.si*rr*1.06);cc.stroke()}}
   if(fade>0)for(const q of snP){const rr=R*(q.rr+q.off);cc.fillStyle=rgba(q.c,(q.a*fade).toFixed(3));cc.fillRect(BHP.x+q.co*rr,BHP.y+q.si*rr,q.s,q.s)}}
  cc.globalCompositeOperation='source-over';
- const bo=RM?1:sm(15,17,t)*(1-sm(33.5,35.5,t));bhc.style.opacity=bo.toFixed(3);bhc.style.transform=`scale(${(.45+.55*bo).toFixed(3)})`;if(bhHint)bhHint.style.opacity=bo.toFixed(2);
+ const bo=RM?1:sm(15,17,t)*(1-sm(33.5,35.5,t));pVis=bo;bhc.style.opacity=bo.toFixed(3);bhc.style.transform=`scale(${(.45+.55*bo).toFixed(3)})`;if(bhHint)bhHint.style.opacity=bo.toFixed(2);
  let e=0;for(let i=0;i<ERAS.length;i++)if(t>=ERAS[i][0])e=i;if(e!==eraNow){eraNow=e;eraEl.textContent='› '+ERAS[e][1]}}
 function cFrame(now){requestAnimationFrame(cFrame);if(!cSeen||!CW)return;if(!cRun){cDraw(0,now);return}if(cT0===null)cT0=now;cDraw(((now-cT0)/1000)%CYC,now)}
 if(RM){setTimeout(()=>{cSize();if(CW)cDraw(22,0)},400)}else requestAnimationFrame(cFrame);
@@ -1037,7 +1050,7 @@ if(RM){setTimeout(()=>{cSize();if(CW)cDraw(22,0)},400)}else requestAnimationFram
 setMode(store.get('ak-mode')||'ai',true);
 let bootDone=false;
 function endBoot(){if(bootDone)return;bootDone=true;$('#boot').classList.add('gone');cRestart();setTimeout(()=>run('enc'),RM?0:350)}
-const BOOT=[['booting aditya-os v2',''],['loading ChaCha20 keystream','ok'],['seeding LCG · shuffling positions','ok'],['checking merkle anchors on Algorand','ok'],['calibrating ESP32 sensors','ok'],['collapsing a star into a black hole','ok'],['arming VoiceGuard rules (14)','ok'],['decrypting portfolio','100%']];
+const BOOT=[['booting aditya-os v2',''],['loading ChaCha20 keystream','ok'],['seeding LCG · shuffling positions','ok'],['checking merkle anchors on Algorand','ok'],['calibrating ESP32 sensors','ok'],['spinning up a neutron star (11.2 Hz)','ok'],['arming VoiceGuard rules (14)','ok'],['decrypting portfolio','100%']];
 if(RM){endBoot()}else{const log=$('#bootLog');BOOT.forEach((b,i)=>setTimeout(()=>{if(bootDone)return;log.insertAdjacentHTML('beforeend',`&gt; ${b[0]}${b[1]?' … <span class="ok">'+b[1]+'</span>':''}\n`);$('#bootFill').style.width=Math.round((i+1)/BOOT.length*100)+'%';blip(400+i*80,.04)},i*240));setTimeout(()=>{if(!bootDone)$('#bootAg').classList.add('on')},BOOT.length*240+120);setTimeout(endBoot,BOOT.length*240+900)}
 $('#bootSkip').addEventListener('click',endBoot);$('#boot').addEventListener('click',endBoot);document.addEventListener('keydown',e=>{if(!bootDone){e.preventDefault();e.stopImmediatePropagation();endBoot()}},true);
 }
